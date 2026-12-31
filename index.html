@@ -3,13 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Estudio de infoboxes</title>
+<title>MultiBox: crea infoboxes como los de Wikipedia</title>
+<meta name="description" content="Editor gratuito para crear infoboxes con el aspecto de Wikipedia. Elige una plantilla, llena los datos y copia el wikitexto o guarda la imagen. Sin cuenta.">
+<meta name="theme-color" content="#c9ccd1">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="MultiBox">
+<meta property="og:title" content="Crea infoboxes con el aspecto de Wikipedia">
+<meta property="og:description" content="Editor gratuito para crear infoboxes con el aspecto de Wikipedia. Elige una plantilla, llena los datos y copia el wikitexto o guarda la imagen. Sin cuenta.">
+<meta property="og:url" content="https://engelsraz.github.io/MultiBox/">
+<meta property="og:image" content="https://engelsraz.github.io/MultiBox/img/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MultiBox, con dos infoboxes de ejemplo: una elección y un huracán inventados">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Editor para crear infoboxes con el aspecto de Wikipedia, con la interfaz de una ventana de propiedades. Se elige la plantilla, se llenan los campos, se insertan banderas e iconos y se copia el wikitexto o el HTML. Lo editado se guarda solo en el navegador.">
 <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body data-view="edit">
-<div class="ventana">
-<h1 class="barra">Propiedades del infobox</h1>
+<header class="sitio">
+  <a class="marca" href="#editor-de-infoboxes"><img src="img/icono.svg" alt="" width="32" height="32">MultiBox</a>
+  <nav aria-label="Secciones"><a href="#ejemplos">Ejemplos</a><a href="#uso">Cómo se usa</a><a href="#preguntas">Preguntas</a><a href="https://github.com/EngelsRaz/MultiBox" target="_blank" rel="noopener">GitHub</a></nav>
+  <div class="lema"><h1>Crea infoboxes con el aspecto de Wikipedia</h1>
+  <p>Elige una plantilla, llena los datos y copia el resultado. Es gratis y no necesitas cuenta.</p></div>
+</header>
+<main>
+<section class="ventana" id="editor-de-infoboxes" aria-labelledby="t-editor">
+<h2 class="barra" id="t-editor">Propiedades del infobox</h2>
 <div class="selector">
   <span>Plantilla:</span>
   <button id="pickTpl" aria-expanded="false" aria-controls="catalog"></button>
@@ -43,7 +64,45 @@
   <button id="cPng">Guardar imagen</button><button id="cHtml">Copiar HTML</button>
   <button id="cWiki">Copiar wikitexto</button>
 </div>
+</section>
+
+<section class="ventana" id="ejemplos" aria-labelledby="t-ejemplos">
+  <h2 class="barra" id="t-ejemplos">Empieza con un ejemplo</h2>
+  <div class="ejemplos">
+    <button data-ejemplo="a:eleccion"><img src="img/ejemplo-eleccion.png" alt="" width="300" height="330" loading="lazy"><span>Elección</span></button>
+    <button data-ejemplo="a:ciudad"><img src="img/ejemplo-ciudad.png" alt="" width="300" height="330" loading="lazy"><span>Ciudad</span></button>
+    <button data-ejemplo="a:pelicula"><img src="img/ejemplo-pelicula.png" alt="" width="300" height="330" loading="lazy"><span>Película</span></button>
+    <button data-ejemplo="a:equipo"><img src="img/ejemplo-equipo.png" alt="" width="300" height="330" loading="lazy"><span>Equipo de fútbol</span></button>
+    <button data-ejemplo="a:huracan"><img src="img/ejemplo-huracan.png" alt="" width="300" height="330" loading="lazy"><span>Huracán</span></button>
+    <button data-ejemplo="a:pais"><img src="img/ejemplo-pais.png" alt="" width="300" height="330" loading="lazy"><span>País</span></button>
+  </div>
+  <p class="nota">Los datos son inventados. Hay 48 plantillas completas, y muchas más con campos básicos en el buscador de arriba.</p>
+</section>
+
+<div class="info">
+<section class="ventana" id="uso" aria-labelledby="t-uso">
+  <h2 class="barra" id="t-uso">Cómo se usa</h2>
+  <ol class="texto">
+    <li><b>Elige una plantilla.</b> Búscala por nombre o por tema en el botón «Plantilla».</li>
+    <li><b>Llena los datos.</b> Usa el formulario o haz clic directamente en la vista previa. «Ejemplo al azar» te muestra cómo queda completa.</li>
+    <li><b>Llévate el resultado.</b> Copia el wikitexto o el HTML, o guarda la caja como imagen.</li>
+  </ol>
+</section>
+<section class="ventana" id="preguntas" aria-labelledby="t-preguntas">
+  <h2 class="barra" id="t-preguntas">Preguntas</h2>
+  <div class="texto">
+    <details><summary>¿Dónde se guarda lo que hago?</summary><p>Solo en tu navegador. Nada de lo que escribes ni tus imágenes se envía a un servidor. Si borras los datos del navegador, se pierde: en la pestaña Importar puedes descargar un respaldo.</p></details>
+    <details><summary>¿Puedo pegar el wikitexto en Wikipedia?</summary><p>Sí. La mayoría de las plantillas usa los parámetros de Wikipedia en inglés. Revisa la vista previa antes de publicar y pon solo datos reales con fuentes.</p></details>
+    <details><summary>¿Sirve para mundos ficticios o historia alternativa?</summary><p>Sí. Guarda la caja como imagen o copia el HTML para usarla en tu propio sitio o wiki. Wikipedia no acepta contenido inventado.</p></details>
+    <details><summary>¿Es una página oficial de Wikipedia?</summary><p>No. Es un proyecto independiente, sin relación con Wikipedia ni con la Fundación Wikimedia.</p></details>
+  </div>
+</section>
 </div>
+</main>
+<footer class="sitio-pie">
+  <p>MultiBox es un proyecto independiente y de código abierto. No está afiliado a Wikipedia ni a la Fundación Wikimedia.</p>
+  <p><a href="https://github.com/EngelsRaz/MultiBox" target="_blank" rel="noopener">Código en GitHub</a><a href="https://github.com/EngelsRaz/MultiBox/issues" target="_blank" rel="noopener">Reportar un problema</a><a href="https://github.com/EngelsRaz/MultiBox/blob/main/LICENSE" target="_blank" rel="noopener">Licencia MIT</a><a href="https://github.com/EngelsRaz/MultiBox/blob/main/LICENCIAS-DE-TERCEROS.md" target="_blank" rel="noopener">Material de terceros</a></p>
+</footer>
 <datalist id="countries"></datalist>
 <!-- El orden importa: cada archivo usa lo que definen los anteriores -->
 <script src="js/plantillas.js"></script>

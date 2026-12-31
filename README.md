@@ -26,7 +26,7 @@ npm start
 
 Abre <http://localhost:8000>. Si abres `index.html` con doble clic, la página carga pero no aparecen las banderas, porque el navegador no deja leer los archivos de datos.
 
-Es un sitio estático, sin compilación. Para publicarlo en GitHub Pages: **Settings → Pages → Deploy from a branch**, rama `main`, carpeta `/ (root)`.
+Es un sitio estático, sin compilación. Para publicarlo en GitHub Pages: **Settings → Pages → Deploy from a branch**, rama `main`, carpeta `/ (root)`. Si usas otra dirección, cambia las etiquetas `og:url` y `og:image` de `index.html`.
 
 ## Pruebas
 
@@ -51,6 +51,7 @@ npm test
 | `js/plantillas.js`, `js/batallas.js` | Plantillas básicas, Gran Premio de motociclismo y conflictos militares |
 | `js/ejemplos.js`, `js/avanzadas-ejemplos.js` | Datos inventados |
 | `datos/` | Banderas |
+| `img/` | Icono, ejemplos de la página e imagen que aparece al compartir el enlace |
 | `pruebas/` | Servidor local y pruebas |
 
 Los archivos de `js/` se cargan en el orden de `index.html` y comparten variables, así que ese orden importa.

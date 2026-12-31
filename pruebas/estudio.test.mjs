@@ -195,6 +195,23 @@ test('un respaldo ajeno no puede meter código en la página', async () => {
   assert.equal(await p.evaluate(() => window.colado), undefined);
 });
 
+test('presentación: primera visita con una caja completa y ejemplos que no pisan lo editado', async () => {
+  const p = await abrir();
+  assert.match(await caja(p), /Elección/);
+  assert.equal(await p.evaluate(() => [...document.images].filter(i => i.loading !== 'lazy' && !i.naturalWidth).length), 0);
+  await p.click('[data-ejemplo="a:ciudad"]');
+  assert.match(await caja(p), /Ubicación/);
+  await p.evaluate(() => { vals().name = 'Mi ciudad'; change(); });
+  await p.click('[data-ejemplo="a:pais"]'); await p.click('[data-ejemplo="a:ciudad"]');
+  assert.match(await caja(p), /Mi ciudad/);
+  const rotos = await p.evaluate(async () => {
+    const r = [...document.querySelectorAll('a[href^="#"]')].filter(a => !document.getElementById(a.hash.slice(1))).map(a => a.hash);
+    for(const i of document.images) if(i.closest('.ejemplos') && !(await fetch(i.src)).ok) r.push(i.src);
+    return r;
+  });
+  assert.deepEqual(rotos, []);
+});
+
 test('en un teléfono nada se sale de la pantalla', async () => {
   const p = await abrir(); await p.setViewportSize({width:375, height:800}); await elegir(p, 'competicion'); await p.click('#sample');
   assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));

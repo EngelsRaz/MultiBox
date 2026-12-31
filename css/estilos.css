@@ -46,7 +46,31 @@ textarea.code{font:12px/1.5 ui-monospace,Consolas,monospace;margin-top:6px}
 .cats{display:flex;flex-wrap:wrap;gap:4px}.cats button[aria-pressed=true]{background:#fff;font-weight:bold}
 #catCats{margin:10px 0 0}#catN{margin:8px 0}#catN:empty{display:none}#catL{max-height:46vh;overflow:auto;margin-top:8px}#catAll{margin-top:8px}
 .mob{display:none}
+/* Presentación: encabezado, ejemplos, textos y pie */
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+a{color:#1a4f9c}
+.sitio{max-width:1280px;margin:0 auto 14px;display:grid;grid-template-columns:auto 1fr;gap:10px 24px;align-items:center}
+.marca{display:flex;align-items:center;gap:8px;color:#222;text-decoration:none}
+.marca,.lema h1{font-family:'Linux Libertine','Libertinus Serif',Georgia,'Times New Roman',serif}.marca{font-size:24px}
+.sitio nav{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:flex-end;font-size:14px}
+.sitio nav a,.sitio-pie a{color:#222;padding:4px 0}
+.lema{grid-column:1/-1;border-top:1px solid #999;padding-top:12px}
+.lema h1{margin:0;font-size:32px;line-height:1.15;font-weight:400;text-wrap:balance}.lema p{margin:6px 0 0;font-size:15px;color:#333}
+main>.ventana,.info{margin-bottom:16px}
+.ejemplos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding:12px 12px 0}
+.ejemplos button{display:grid;padding:0;background:#fff;border-radius:0;overflow:hidden;text-align:left}
+.ejemplos img{display:block;width:100%;height:auto}.ejemplos span{padding:7px 8px;border-top:1px solid #aaa;background:linear-gradient(#f8f8f8,#e2e2e2);font-weight:600}
+.nota{margin:10px 12px 12px;color:#555}
+.info{max-width:1280px;margin-inline:auto;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.info .ventana{width:100%;margin:0}
+@media (min-width:901px){.ventana .pie{position:sticky;bottom:0;z-index:5;background:#fff;border-top:1px solid #ccc;padding-block:9px}.side{max-height:calc(100vh - 70px)}}
+.texto{font-size:14px;line-height:1.5;padding:12px 14px;margin:0}ol.texto{padding-left:34px}.texto li+li{margin-top:8px}
+.texto details+details{border-top:1px solid #ddd}.texto summary{padding:7px 0;font-weight:600}.texto details p{margin:0 0 10px;color:#333}
+.sitio-pie{max-width:1280px;margin:auto;padding:4px 0 12px;color:#333}.sitio-pie p{margin:0 0 4px}.sitio-pie p+p{display:flex;flex-wrap:wrap;gap:0 20px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media (max-width:900px){
+ .arow>div{grid-template-columns:1fr 1fr!important}
+ .sitio{padding:4px 6px 0}.lema h1{font-size:26px}.sitio-pie{padding-inline:6px}
+ .ejemplos{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.info{grid-template-columns:minmax(0,1fr)}
  body{padding:6px}
  .cuerpo{grid-template-columns:minmax(0,1fr)}
  .side{position:static;max-height:none}
