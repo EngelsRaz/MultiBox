@@ -1,0 +1,18 @@
+{
+  "name": "multibox",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Editor visual de infoboxes con el aspecto de Wikipedia",
+  "type": "module",
+  "scripts": {
+    "start": "node pruebas/servidor.mjs",
+    "test": "node --test pruebas/estudio.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  },
+  "license": "MIT"
+}

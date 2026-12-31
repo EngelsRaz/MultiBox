@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudio de infoboxes</title>
+<meta name="claude:search" content="Editor para crear infoboxes con el aspecto de Wikipedia, con la interfaz de una ventana de propiedades. Se elige la plantilla, se llenan los campos, se insertan banderas e iconos y se copia el wikitexto o el HTML. Lo editado se guarda solo en el navegador.">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body data-view="edit">
+<div class="ventana">
+<h1 class="barra">Propiedades del infobox</h1>
+<div class="selector">
+  <span>Plantilla:</span>
+  <button id="pickTpl" aria-expanded="false" aria-controls="catalog"></button>
+  <div id="recent" role="group" aria-label="Usadas hace poco"></div>
+</div>
+<div id="catalog" hidden><fieldset><legend>Elegir plantilla</legend>
+  <div class="catf"><input id="catQ" type="search" placeholder="Buscar entre todas: libro, río, aeropuerto…" aria-label="Buscar plantilla"><button id="catX">Cerrar</button></div>
+  <div class="cats" id="catCats" role="group" aria-label="Temas"></div>
+  <p class="muted" id="catN" role="status"></p><div class="pop" id="catL"></div>
+  <button id="catAll" hidden></button></fieldset></div>
+<div class="mob"><button id="mEdit" aria-pressed="true">Editar</button><button id="mSee" aria-pressed="false">Vista previa</button></div>
+<div class="cuerpo">
+  <div class="edit">
+    <div class="tabs" id="tabs"></div>
+    <div id="pickBar" class="tools" style="margin-bottom:8px"><button data-pick="flags" aria-expanded="false">Insertar bandera</button><button data-pick="icons" aria-expanded="false">Insertar icono</button></div>
+    <div id="pick" hidden></div>
+    <fieldset><legend id="leg"></legend><div id="editor"></div></fieldset>
+  </div>
+  <div class="side">
+    <fieldset><legend>Vista previa</legend><div id="preview"></div></fieldset>
+    <div id="review"></div>
+    <details id="codeBox"><summary>Ver código</summary><textarea class="code" id="out" rows="10" readonly aria-label="Wikitexto generado"></textarea></details>
+  </div>
+</div>
+<div class="pie">
+  <p id="hint" role="status"></p>
+  <span id="saved"></span>
+  <button id="undo" disabled>Deshacer</button>
+  <button id="clear">Vaciar</button>
+  <button id="sample">Ejemplo al azar</button>
+  <button id="cPng">Guardar imagen</button><button id="cHtml">Copiar HTML</button>
+  <button id="cWiki">Copiar wikitexto</button>
+</div>
+</div>
+<datalist id="countries"></datalist>
+<!-- El orden importa: cada archivo usa lo que definen los anteriores -->
+<script src="js/plantillas.js"></script>
+<script src="js/ejemplos.js"></script>
+<script src="js/estado.js"></script>
+<script src="js/guardado.js"></script>
+<script src="js/banderas.js"></script>
+<script src="js/caja.js"></script>
+<script src="js/formulario.js"></script>
+<script src="js/insertar.js"></script>
+<script src="js/catalogo-datos.js"></script>
+<script src="js/catalogo.js"></script>
+<script src="js/batallas.js"></script>
+<script src="js/imagen.js"></script>
+<script src="js/edicion-directa.js"></script>
+<script src="js/avanzadas-datos.js"></script>
+<script src="js/eventos-datos.js"></script>
+<script src="js/fichas-es-datos.js"></script>
+<script src="js/avanzadas.js"></script>
+<script src="js/avanzadas-ejemplos.js"></script>
+<script src="js/inicio.js"></script>
+</body>
+</html>
