@@ -8,7 +8,7 @@
 
 Un editor visual para crear infoboxes con el aspecto de Wikipedia. Gratis y sin cuenta.
 
-[**Abrir MultiBox**](https://engelsraz.github.io/MultiBox/) · [Reportar un problema](https://github.com/EngelsRaz/MultiBox/issues) · [Colaborar](CONTRIBUTING.md)
+[**Abrir MultiBox**](https://engelsraz.github.io/MultiBox/) · [Reportar un problema](https://github.com/EngelsRaz/MultiBox/issues) · [Colaborar](CONTRIBUTING.md) · [Apoyar en Ko-fi](https://ko-fi.com/androx_arev)
 
 </div>
 
@@ -50,6 +50,8 @@ Los datos son inventados. El botón «Ejemplo al azar» crea otros.
 ## Colaborar
 
 En [CONTRIBUTING.md](CONTRIBUTING.md) se explica cómo abrir el proyecto en tu computadora, correr las pruebas y agregar una plantilla.
+
+Si MultiBox te sirve, también puedes [apoyarlo en Ko-fi](https://ko-fi.com/androx_arev).
 
 ## Licencias
 
