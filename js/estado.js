@@ -18,7 +18,7 @@ function ensure(){
   if(id !== 'gp' && !id.startsWith('a:') && typeof DETAIL !== 'undefined' && DETAIL[name] && !(state.detailed ||= {})[id]){
     const old = state.fields[id], fresh = TEMPLATES[id].fields.map(f => ({...f}));
     if(old){
-      const renamed = name === 'settlement' ? {image:'image_skyline',caption:'image_caption',country:'subdivision_name'} : name === 'building' ? {style:'architectural_style',completed:'completion_date'} : {};
+      const renamed = name === 'settlement' ? {country:'subdivision_name'} : name === 'building' ? {style:'architectural_style',completed:'completion_date'} : {};
       for(const [a,b] of Object.entries(renamed)) if(v[a] && !v[b]){ v[b] = v[a]; delete v[a]; }
       fresh.push(...old.filter(f => !f.sec && v[f.k] && !fresh.some(g => g.k === f.k)));
     }

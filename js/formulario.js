@@ -84,7 +84,7 @@ $('editor').addEventListener('click', e => {
       const now = state.fields[state.tpl]; state.fields[state.tpl] = JSON.parse(before); remember(); state.fields[state.tpl] = now;
       state.values[state.tpl] = got.v; aReveal(); state.tab = ''; say(`Se importaron ${got.n} parámetros.`); editor(); change(); return;
     }
-    const data = parseWiki($('impText').value), n = Object.keys(data).length;
+    const data = nombresDeHoy(state.tpl, parseWiki($('impText').value)), n = Object.keys(data).length;
     if(!n) return say('No encontré líneas del tipo |parámetro = valor.');
     remember(); state.values[state.tpl] = data;
     if(!isGP()) for(const k of Object.keys(data)) if(!flist().some(f => f.k === k)) flist().push({k,l:k});

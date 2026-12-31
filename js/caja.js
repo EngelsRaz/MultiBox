@@ -60,14 +60,14 @@ function genericHTML(){
   const cap = v.caption || v.image_caption || v.photo_caption;
   const nameKey = ['name','title','conflict','unit_name'].find(k => list.some(f => f.k === k)) || 'name';
   let h = head(mark(nameKey, rich(v[nameKey] || TEMPLATES[state.tpl].title)),2);
-  if(v.subtitle) h += `<tr><td colspan="2" style="text-align:center">${mark('subtitle',rich(v.subtitle))}</td></tr>`;
+  if(v.x_subtitle) h += `<tr><td colspan="2" style="text-align:center">${mark('x_subtitle',rich(v.x_subtitle))}</td></tr>`;
   if(img){
     const pic = v._img ? `<img src="${esc(v._img)}" alt="" style="max-width:100%">` : `<div style="border:1px solid #c8ccd1;padding:30px 8px;color:#54595d">[${esc(v[img.k])}]</div>`;
     const capKey = ['caption','image_caption','photo_caption'].find(k => list.some(f => f.k === k));
     h += `<tr><td colspan="2" style="text-align:center"><div data-pick="img" style="cursor:pointer">${pic}</div>${capKey ? `<div style="font-size:12px">${mark(capKey,rich(cap),'Añadir pie de imagen')}</div>` : ''}</td></tr>`;
   } else if(!v._img && list.some(f => IMG.includes(f.k))) h += `<tr class="noexp"><td colspan="2" data-pick="img" style="text-align:center;cursor:pointer;color:#72777d">＋ Añadir imagen</td></tr>`;
   else if(v._img) h += `<tr><td colspan="2" style="text-align:center"><img src="${esc(v._img)}" alt="" style="max-width:100%"></td></tr>`;
-  const shown = f => !f.sec && !IMG.includes(f.k) && !['name','caption','image_caption','photo_caption','subtitle'].includes(f.k) && (v[f.k] || !state.style.hide);
+  const shown = f => !f.sec && !IMG.includes(f.k) && !['name','caption','image_caption','photo_caption','x_subtitle'].includes(f.k) && (v[f.k] || !state.style.hide);
   for(const [i,f] of list.entries()){
     // una sección sin datos no se muestra
     if(f.sec){ const rest = list.slice(i+1), end = rest.findIndex(g => g.sec); if(state.style.hide && !rest.slice(0, end < 0 ? rest.length : end).some(shown)) continue; h += (f.sec === 'bar' ? band(esc(f.l),2,'#000','#fff') : band(esc(f.l),2,'#eaecf0','#202122')).replace('<th ',`<th data-flabel="${i}" `); continue; }
@@ -84,7 +84,7 @@ function wikitext(){
   if(isA()) return advWiki();
   if(isB()) return battleWiki();
   const v = vals(), empty = state.style.wikiEmpty;
-  const base = isGP() ? GP_ORDER : flist().filter(f => !f.sec).map(f => f.k);
+  const base = isGP() ? GP_ORDER : flist().filter(f => !f.sec && !f.k.startsWith('x_')).map(f => f.k);
   const keys = isGP() ? base.concat(Object.keys(v).filter(k => !k.startsWith('_') && !base.includes(k))) : base;
   // fuera de [[enlaces]] y {{plantillas}}, la barra se escribe como {{!}}
   const clean = x => isGP() ? x : x.replace(/\|(?![^\[{]*(\]\]|\}\}))/g,'{{!}}');
@@ -99,7 +99,7 @@ function parseWiki(text){
   const out = {};
   for(const line of String(text).split(/\r?\n/)){
     if(Object.keys(out).length && line.trim() === '}}') break;
-    const m = line.match(/^\s*\|\s*([A-Za-z0-9_]+)\s*=(.*)$/);
+    const m = line.match(/^\s*\|\s*([A-Za-z0-9_-]+)\s*=(.*)$/);
     if(m && m[2].trim()) out[m[1]] = m[2].trim();
   }
   return out;
@@ -116,10 +116,10 @@ function issues(){
     filled.filter(k => String(v[k]).length > 90).forEach(k => out.push(`«${k}» es muy largo; los detalles van en el artículo.`));
     if(!isA() && v.caption && !v._img && !IMG.some(k => v[k])) out.push('El pie de imagen no se muestra sin imagen.');
   }
-  if(isA() && adv().name){
-    const only = flist().filter(f => !f.sec && f.k.startsWith('x_') && !f.of && aHas(f)).map(f => f.l);
+  if(!isGP() && !isB() && (!isA() || adv().name)){
+    const only = flist().filter(f => !f.sec && f.k.startsWith('x_') && !f.of && (isA() ? aHas(f) : v[f.k])).map(f => f.l);
     if(only.length) out.push(`Solo salen en la caja, no en el wikitexto, porque la plantilla de Wikipedia no los tiene: ${only.join(', ')}.`);
-    if(!state.style.noKpi && (adv().kpi || []).map(aField).filter(f => f && aHas(f)).length > 1) out.push('La franja de cifras destacadas no existe en Wikipedia; puedes quitarla en Estilo.');
+    if(isA() && !state.style.noKpi && (adv().kpi || []).map(aField).filter(f => f && aHas(f)).length > 1) out.push('La franja de cifras destacadas no existe en Wikipedia; puedes quitarla en Estilo.');
   }
   if(filled.some(k => String(v[k]).includes('[[#'))) out.push('Evita enlaces a secciones del mismo artículo.');
   if(filled.some(k => /(_Country|^Flag)$/.test(k) && v[k] === 'USA')) out.push('Prefiere «United States» en lugar de «USA».');

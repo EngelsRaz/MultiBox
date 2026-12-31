@@ -65,7 +65,7 @@ Los archivos de `js/` se cargan en el orden de `index.html` y comparten variable
 
 ## Limitaciones
 
-- **Parámetros:** los de las plantillas completas están cotejados con Wikipedia (diciembre de 2026) y `npm test` los compara con `pruebas/parametros.json`. Los del resto del catálogo son aproximados: revisa la documentación de la plantilla antes de pegar el wikitexto en un artículo.
+- **Parámetros:** los de las plantillas completas y los de las 37 del catálogo con campos propios (futbolista, músico, álbum, serie de TV, libro…) están cotejados con Wikipedia (diciembre de 2026) y `npm test` los compara con `pruebas/parametros.json`. El resto del catálogo usa campos genéricos sin cotejar: revisa la documentación de la plantilla antes de pegar el wikitexto en un artículo.
 - **Juegos Olímpicos en inglés:** el título de esa plantilla se arma con parámetros sin nombre (año, estación y tipo) que hay que agregar a mano.
 - **Guardado local:** si borras los datos del navegador, se borran tus cajas. Descarga un respaldo de lo que quieras conservar.
 

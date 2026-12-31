@@ -26,13 +26,52 @@ const ANTES = Object.fromEntries(Object.entries({
   idioma: 'nativename:native_name,mapcaption:map_caption',
   partidopol: 'foundation:founded,position:political_position,international:international_affiliation',
   premio: 'year:first_award,year2:final_award',
-}).map(([id,l]) => ['a:'+id, Object.fromEntries(l.split(',').map(x => x.split(':')))]));
+}).map(([id,l]) => ['a:'+id, l]).concat(Object.entries({
+  // resto del catálogo
+  person: 'alma_mater:education',
+  settlement: 'settlement_type:type,image_skyline:image,image_caption:caption,timezone1:time_zone',
+  company: 'caption:image_caption,ISIN:isin,hq_location_city:headquarters_location,hq_location_country:headquarters_location,headquarters:headquarters_location,assets:total_assets,equity:total_equity,subsid:subsidiaries',
+  software: 'subtitle:x_subtitle,genre:type',
+  university: 'mottoeng:motto_eng,founder:founders,nickname:sports_nickname',
+  building: 'named_for:etymology',
+  'x:language': 'nativename:native_name,familycolor:family_color',
+  'x:book': 'title_orig:original_title,country:publication_place,pub_date:publication_date,english_pub_date:english_publication_date',
+  'x:song': 'B-side:b-side,writer:songwriter',
+  'x:radio station': 'image_caption:caption',
+  'x:artwork': 'image_file:image',
+  'x:football biography': 'currentclub:current_club,clubnumber:club_number,youthyears1:youth_years1,youthclubs1:youth_clubs1,youthyears2:youth_years2,youthclubs2:youth_clubs2,nationalyears1:national_years1,nationalteam1:national_team1,nationalcaps1:national_caps1,nationalgoals1:national_goals1,manageryears1:manager_years1,managerclubs1:manager_clubs1,medaltemplates:medal_templates',
+  'x:sportsperson': 'turnedpro:turned_pro,highestranking:highest_ranking,pb:personal_best,medaltemplates:medal_templates',
+  'x:scientist': 'alma_mater:education,influences:x_influences,influenced:x_influenced',
+  'x:military person': 'placeofburial:resting_place,serviceyears:service_years,servicenumber:service_number,unit:units,relations:relatives,laterwork:other_work',
+  'x:officeholder': 'alma_mater:education,serviceyears:service_years',
+  'x:writer': 'pseudonym:pen_name,nationality:citizenship,alma_mater:education,notableworks:notable_works',
+  'x:mountain': 'photo:image,photo_caption:image_caption,map:image_map',
+  'x:museum': 'collection:collections',
+  'x:church': 'founded_date:founded',
+  'x:planet': 'orbital_period:period',
+  'x:website': 'url:website,type:website_type,author:creator,launch_date:launched',
+  'x:school': 'school_district:district',
+  'x:military conflict': 'partof:part_of,place:location,casus:x_casus',
+  'x:organization': 'membership:num_members',
+  'x:station': 'type:classification,image_caption:caption,owned:owner,bicycle:cyclepark',
+})).map(([id,l]) => [id, Object.fromEntries(l.split(',').map(x => x.split(':')))]));
 // Otros nombres vigentes que esta página escribe de una sola forma
 const OTROS = {'a:torneo':{champions:'champions_other', runner_up:'runner_up_other', third_place:'third_place_other', fourth_place:'fourth_place_other'}};
+// Datos que antes iban separados y hoy comparten un parámetro, con lo que se escribe entre ellos
+const JUNTA = {alma_mater:'<br>', nationality:', ', hq_location_city:', ', hq_location_country:', '};
 
 function nombresDeHoy(id, v, otros){
   const cambia = {...ANTES[id], ...(otros ? OTROS[id] : {})}, nuevo = k => Object.hasOwn(cambia,k) ? cambia[k] : id === 'a:aeropuerto' && /^r\d+-/.test(k) ? k.replace(/-/g,'_') : k;
-  const pasa = o => Object.fromEntries([...Object.entries(o).map(([k,x]) => [nuevo(k), x]), ...Object.entries(o).filter(([k]) => nuevo(k) === k)]);
+  const pasa = o => {
+    const r = {}, une = {};
+    for(const [k,x] of Object.entries(o)){
+      const n = nuevo(k); if(n === k) continue;
+      const s = JUNTA[k] && typeof x === 'string' ? JUNTA[k] : '';
+      r[n] = s && r[n] && x ? r[n]+s+x : x || r[n]; if(s) une[n] = s;
+    }
+    for(const [k,x] of Object.entries(o)) if(nuevo(k) === k) r[k] = une[k] && x && r[k] && x !== r[k] ? x+une[k]+r[k] : x || (r[k] ?? x);
+    return r;
+  };
   const r = pasa(v);
   for(const m of ['_i','_u','_d']) if(r[m] && typeof r[m] === 'object') r[m] = pasa(r[m]);
   return r;

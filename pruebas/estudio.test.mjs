@@ -60,6 +60,22 @@ test('los parámetros del wikitexto existen en las plantillas de Wikipedia', asy
   assert.deepEqual(malos, []);
 });
 
+test('los parámetros del resto del catálogo con campos propios existen en Wikipedia', async () => {
+  const {plantillas} = JSON.parse(await readFile(new URL('./parametros.json', import.meta.url), 'utf8'));
+  const p = await abrir();
+  const escritos = await p.evaluate(() => {
+    const r = {};
+    for(const n of new Set([...BASE.map(i => TEMPLATES[i].name.slice(8)), ...Object.keys(DETAIL), ...Object.keys(F)])){
+      const id = idOf(n); register(id); choose(id); state.style.wikiEmpty = true;
+      state.values[id] = isGP() ? gpSample() : isB() ? {} : Object.fromEntries(flist().filter(f => !f.sec).map(f => [f.k,'V']));
+      r[n] = [...wikitext().matchAll(/^\|\s*([^=|{}]+?)\s*=/gm)].map(m => m[1]);
+    }
+    return r;
+  });
+  assert.ok(Object.keys(escritos).length > 35 && Object.values(escritos).every(l => l.length));
+  assert.deepEqual(Object.entries(escritos).flatMap(([n,l]) => plantillas[n] ? l.filter(k => !plantillas[n].parametros.includes(k)).map(k => n+': '+k) : [n+': sin lista']), []);
+});
+
 test('los ejemplos solo usan campos que existen', async () => {
   const p = await abrir();
   assert.deepEqual(await p.evaluate(() => Object.keys(ADV).flatMap(id => Array.from({length:12}, () => Object.keys(ASAMPLE[id]())).flat().filter(k => !k.startsWith('_') && !TEMPLATES['a:'+id].fields.some(f => f.k === k || f.of?.includes(k))).map(k => id+': '+k))), []);
@@ -79,6 +95,12 @@ test('nombres viejos: se conservan en lo guardado y al importar', async () => {
   assert.deepEqual(await p.evaluate(() => [vals().type, vals().time_zone, vals().image, Object.keys(vals()._i), state.values['a:ataque'], flist().length === TEMPLATES[state.tpl].fields.length]),
     ['Puerto antiguo','UTC-6','Vista.jpg',['image'],{name:'T', deaths:'7'},true]);
   const importar = async (id, t) => { await p.evaluate(id => { choose(id); state.tab = 'import'; editor(); }, id); await p.fill('#impText', t); await p.click('[data-act=import]'); return p.evaluate(() => wikitext()); };
+  assert.match(await importar('x:football biography', '{{Infobox football biography\n| name = A\n| currentclub = Valdemora\n| nationalteam1 = México\n}}'), /current_club = Valdemora\n[\s\S]*national_team1 = México/);
+  assert.match(await importar('x:song', '{{Infobox song\n| name = A\n| b-side = Luz\n| writer = Ana\n}}'), /b-side = Luz\n[\s\S]*songwriter = Ana/);
+  assert.match(await importar('x:writer', '{{Infobox writer\n| name = A\n| education = Letras\n| alma_mater = UNAM\n}}'), /education = Letras<br>UNAM/);
+  assert.match(await importar('company', '{{Infobox company\n| name = A\n| hq_location_city = Puebla\n| hq_location_country = México\n}}'), /headquarters_location = Puebla, México/);
+  assert.match(await importar('x:military conflict', '{{Infobox military conflict\n| conflict = A\n| partof = Guerra\n| place = Lugar\n}}'), /part_of = Guerra[\s\S]*location = Lugar/);
+  assert.match(await importar('settlement', '{{Infobox settlement\n| name = A\n| image_skyline = V.jpg\n| settlement_type = Puerto\n}}'), /type = Puerto\n[\s\S]*image = V.jpg/);
   assert.match(await importar('a:buque', '{{Infobox ship career\n| Ship name = Aurora\n| Ship laid down = 1990\n}}'), /name = Aurora[\s\S]*laid_down = 1990/);
   assert.match(await importar('a:aeropuerto', '{{Infobox airport\n| name = A\n| r1-number = 09/27\n| r1-length-m = 3000\n}}'), /r1_number = 09\/27\n\| r1_length_m = 3000/);
   assert.match(await importar('a:torneo', '{{Infobox international football competition\n| champion = España\n| runner_up = Italia\n}}'), /champions_other = España\n\| runner_up_other = Italia/);
