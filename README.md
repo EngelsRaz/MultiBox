@@ -47,6 +47,7 @@ npm test
 | `js/catalogo.js`, `js/catalogo-datos.js` | Elección de plantilla y catálogo |
 | `js/avanzadas.js` | Motor de las plantillas completas |
 | `js/avanzadas-datos.js`, `js/eventos-datos.js`, `js/fichas-es-datos.js` | Campos de las plantillas completas |
+| `js/nombres-anteriores.js` | Parámetros que cambiaron de nombre |
 | `js/plantillas.js`, `js/batallas.js` | Plantillas básicas, Gran Premio de motociclismo y conflictos militares |
 | `js/ejemplos.js`, `js/avanzadas-ejemplos.js` | Datos inventados |
 | `datos/` | Banderas |
@@ -59,11 +60,13 @@ Los archivos de `js/` se cargan en el orden de `index.html` y comparten variable
 1. Define sus campos en uno de los archivos `*-datos.js`. La sintaxis está explicada al inicio de `js/avanzadas-datos.js`.
 2. Agrega un ejemplo con la misma clave en `js/avanzadas-ejemplos.js`.
 3. Ponla en un tema de `TEMAS`, en `js/catalogo.js`.
-4. Corre `npm test`: revisa los tres pasos y que el wikitexto se conserve al importarlo.
+4. Si es de Wikipedia en inglés, agrega sus parámetros válidos a `pruebas/parametros.json`.
+5. Corre `npm test`: revisa los pasos anteriores y que el wikitexto se conserve al importarlo.
 
 ## Limitaciones
 
-- **Parámetros por cotejar:** los nombres de los parámetros están comprobados en la Ficha de Juegos Olímpicos, la Ficha de competición deportiva e Infobox spaceflight. En las demás son aproximados. Revisa la documentación de la plantilla antes de pegar el wikitexto en un artículo.
+- **Parámetros:** los de las plantillas completas están cotejados con Wikipedia (diciembre de 2026) y `npm test` los compara con `pruebas/parametros.json`. Los del resto del catálogo son aproximados: revisa la documentación de la plantilla antes de pegar el wikitexto en un artículo.
+- **Juegos Olímpicos en inglés:** el título de esa plantilla se arma con parámetros sin nombre (año, estación y tipo) que hay que agregar a mano.
 - **Guardado local:** si borras los datos del navegador, se borran tus cajas. Descarga un respaldo de lo que quieras conservar.
 
 ## Licencias

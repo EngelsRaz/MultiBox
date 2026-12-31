@@ -39,22 +39,22 @@ let ADV = {
   ~Población;population_estimate=Población@n;population_estimate_year=Año de la cifra;population_density_km2=Densidad@u:dens:raw
   ~Economía;GDP_nominal=PIB (nominal);GDP_nominal_year=Año del PIB;GDP_nominal_per_capita=PIB per cápita;currency=Moneda
   ~Más datos;time_zone=Huso horario;calling_code=Prefijo telefónico;cctld=Dominio de internet`},
- ciudad:{menu:'Ciudad', name:'settlement', key:'name', color:'#cddeff', sub:['official_name','settlement_type'], kpi:['population_total','area_total_km2','elevation_m'], spec:`
-  name=Nombre;official_name=Nombre oficial;settlement_type=Tipo de localidad
-  image_skyline=Panorámica@i;image_caption=Pie de imagen@c;image_flag=Bandera@i;image_shield=Escudo@i;image_map=Mapa de ubicación@i:dot;map_caption=Pie del mapa@c
+ ciudad:{menu:'Ciudad', name:'settlement', key:'name', color:'#cddeff', sub:['official_name','type'], kpi:['population_total','area_total_km2','elevation_m'], spec:`
+  name=Nombre;official_name=Nombre oficial;type=Tipo de localidad
+  image=Panorámica@i;caption=Pie de imagen@c;image_flag=Bandera@i;image_shield=Escudo@i;image_map=Mapa de ubicación@i:dot;map_caption=Pie del mapa@c
   coordinates=Coordenadas
   ~Ubicación;divisiones=País y región@l:p:Tipo,Nombre:subdivision_type#0,subdivision_name#0
   ~Gobierno;leader_name=Alcaldía;established_date=Fundación;founder=Fundador
   ~Geografía;area_total_km2=Superficie@u:km2:raw;elevation_m=Altitud@u:m:raw;x_clima=Clima
   ~Población;population_total=Población@n;population_as_of=Año del censo;population_density_km2=Densidad@u:dens:raw;population_demonym=Gentilicio
   ~Infraestructura;x_infraestructura=Infraestructura principal@l:t:Tipo,Nombre
-  ~Más datos;postal_code=Código postal;area_code=Prefijo telefónico;timezone1=Huso horario;website=Sitio web@a`},
+  ~Más datos;postal_code=Código postal;area_code=Prefijo telefónico;time_zone=Huso horario;website=Sitio web@a`},
  empresa:{menu:'Empresa', name:'company', key:'name', sub:['x_razon_social'], kpi:['revenue','num_employees','founded'], spec:`
   name=Nombre comercial;x_razon_social=Razón social;logo=Logotipo@i;logo_caption=Pie del logotipo@c;image=Fotografía de la sede@i;image_caption=Pie de imagen@c
-  ~Datos generales;type=Tipo;industry=Sector;founded=Fundación;founder=Fundadores@l:b:Nombre;hq_location=Sede
+  ~Datos generales;type=Tipo;industry=Sector;founded=Fundación;founder=Fundadores@l:b:Nombre;headquarters_location=Sede
   ~Dirección;key_people=Personas clave@l:b:Nombre,Cargo
   ~Cifras;x_cifras=Ingresos por año@l:v:Año,Ingresos;revenue=Ingresos;net_income=Beneficio neto;num_employees=Empleados@n
-  ~Estructura;parent=Empresa matriz;subsid=Filiales@l:b:Nombre;brands=Marcas@l:b:Nombre;products=Productos@l:b:Nombre
+  ~Estructura;parent=Empresa matriz;subsidiaries=Filiales@l:b:Nombre;brands=Marcas@l:b:Nombre;products=Productos@l:b:Nombre
   ~Presencia geográfica;area_served=Área de servicio;num_locations=Sedes@n;x_presencia=Presencia por país@l:t:País,Sedes
   ~Enlaces;website=Sitio web@a`},
  persona:{menu:'Persona', name:'person', key:'name', sub:['occupation'], spec:`
@@ -66,10 +66,10 @@ let ADV = {
   ~Reconocimientos;awards=Reconocimientos@l:b:Premio,Año
   ~Cronología;x_cronologia=Cronología@l:h:Año,Hecho
   ~Enlaces;website=Sitio web@a;x_enlaces=Enlaces externos@l:a:Texto,Dirección`},
- vehiculo:{menu:'Vehículo', name:'automobile', key:'name', sub:['x_generacion'], kpi:['powerout','x_velocidad','x_aceleracion'], spec:`
+ vehiculo:{menu:'Vehículo', name:'automobile', key:'name', sub:['x_generacion'], kpi:['power_output','x_velocidad','x_aceleracion'], spec:`
   name=Modelo;x_generacion=Generación;image=Fotografía principal@i;caption=Pie de imagen@c
   ~Producción;manufacturer=Fabricante;production=Producción;model_years=Años de modelo;assembly=Ensamblaje;designer=Diseño;class=Categoría;body_style=Carrocería;layout=Configuración
-  ~Motor y transmisión;engine=Motor;powerout=Potencia@u:hp;x_torque=Torque@u:nm;transmission=Transmisión
+  ~Motor y transmisión;engine=Motor;power_output=Potencia@u:hp;x_torque=Torque@u:nm;transmission=Transmisión
   ~Prestaciones;x_velocidad=Velocidad máxima@u:kmh;x_aceleracion=0–100 km/h (s);x_consumo=Consumo (L/100 km)
   ~Dimensiones;length=Longitud@u:mm;width=Anchura@u:mm;height=Altura@u:mm;wheelbase=Batalla@u:mm;weight=Peso@u:kg;x_plazas=Plazas@n;x_maletero=Maletero (L)@n
   ~Versiones;x_versiones=Versiones@l:t:Versión,Motor,Potencia
@@ -83,16 +83,16 @@ let ADV = {
   ~Rendimiento;x_motores=Motores;x_velocidad=Velocidad máxima@u:kmh;x_autonomia=Autonomía@u:km;x_techo=Techo de servicio@u:m
   ~Capacidad;x_tripulacion=Tripulación;x_capacidad=Pasajeros@n;x_carga=Carga útil@u:kg
   ~Variantes;variants=Variantes@l:b:Variante`},
- buque:{menu:'Buque', name:'ship', key:'Ship name', color:'#c3d6ef', ship:true, kpi:['Ship length','Ship displacement','Ship speed'], spec:`
-  Ship name=Nombre;Ship image=Fotografía@i;Ship caption=Pie de imagen@c
-  ~Historial;Ship country=País;Ship operator=Operador;Ship builder=Astillero;Ship laid down=Puesta de quilla;Ship launched=Botadura;Ship in service=Entrada en servicio;Ship out of service=Baja;Ship identification=Identificación;Ship status=Estado
-  ~Características generales;Ship class=Clase;Ship type=Tipo;Ship displacement=Desplazamiento@u:t;Ship length=Eslora@u:m;Ship beam=Manga@u:m;Ship draught=Calado@u:m;Ship propulsion=Propulsión;Ship speed=Velocidad@u:kn;Ship range=Autonomía@u:km;Ship complement=Tripulación@n;Ship capacity=Capacidad
+ buque:{menu:'Buque', name:'ship', key:'name', color:'#c3d6ef', ship:true, kpi:['length','displacement','speed'], spec:`
+  name=Nombre;image=Fotografía@i;image_caption=Pie de imagen@c
+  ~Historial;country=País;operator=Operador;builder=Astillero;laid_down=Puesta de quilla;launched=Botadura;in_service=Entrada en servicio;out_of_service=Baja;identification=Identificación;status=Estado
+  ~Características generales;class=Clase;type=Tipo;displacement=Desplazamiento@u:t;length=Eslora@u:m;beam=Manga@u:m;draught=Calado@u:m;propulsion=Propulsión;speed=Velocidad@u:kn;range=Autonomía@u:km;complement=Tripulación@n;capacity=Capacidad
   ~Cronología;x_cronologia=Cronología@l:h:Año,Hecho`},
  edificio:{menu:'Edificio', name:'building', key:'name', kpi:['height','floor_count','floor_area'], spec:`
   name=Nombre;image=Fotografía@i;caption=Pie de imagen@c
   ~Información general;status=Estado actual;building_type=Uso;architectural_style=Estilo;address=Dirección;location_city=Ciudad;location_country=País;coordinates=Coordenadas
-  ~Construcción;start_date=Inicio de obras;completion_date=Finalización;opened_date=Inauguración;cost=Coste
-  ~Altura;architectural_height=Altura arquitectónica@u:m;height=Altura total@u:m;top_floor=Última planta@u:m
+  ~Construcción;construction_start_date=Inicio de obras;completion_date=Finalización;opened_date=Inauguración;cost=Coste
+  ~Altura;architectural=Altura arquitectónica@u:m;height=Altura total@u:m;top_floor=Última planta@u:m
   ~Datos técnicos;material=Materiales@l:b:Material;floor_count=Plantas@n;floor_area=Superficie construida@u:m2;elevator_count=Ascensores@n
   ~Diseño y obra;architect=Arquitecto;structural_engineer=Ingeniería estructural;main_contractor=Constructor
   ~Usos por planta;x_plantas=Usos por planta@l:t:Plantas,Uso
@@ -108,9 +108,9 @@ let ADV = {
   ~Ficha técnica;director=Dirección;screenplay=Guion;based_on=Basada en;producer=Producción;starring=Reparto@l:b:Intérprete,Personaje;cinematography=Fotografía;editing=Montaje;music=Música;studio=Productora;distributor=Distribución
   ~Datos y cifras;released=Estreno@l:b:Fecha,Lugar;runtime=Duración;country=País;language=Idioma;x_genero=Género;budget=Presupuesto;gross=Recaudación;x_barras=Presupuesto y recaudación@bars:budget,gross
   ~Premios;x_premios=Premios@l:t:Premio,Categoría,Resultado`},
- equipo:{menu:'Equipo deportivo', name:'football club', key:'clubname', sub:['nickname'], kpi:['founded','capacity','x_total'], spec:`
-  clubname=Nombre;nickname=Apodo;image=Escudo@i;caption=Pie de imagen@c
-  ~Datos generales;fullname=Nombre completo;founded=Fundación;x_ciudad=Ciudad;x_pais=País;x_colores=Colores@l:c:Color,Nombre
+ equipo:{menu:'Equipo deportivo', name:'football club', key:'name', sub:['nickname'], kpi:['founded','capacity','x_total'], spec:`
+  name=Nombre;nickname=Apodo;image=Escudo@i;caption=Pie de imagen@c
+  ~Datos generales;full_name=Nombre completo;founded=Fundación;x_ciudad=Ciudad;x_pais=País;x_colores=Colores@l:c:Color,Nombre
   ~Instalaciones;ground=Estadio;capacity=Capacidad@n
   ~Dirección;chairman=Presidente;manager=Entrenador
   ~Competición;league=Liga;season=Temporada;position=Posición;x_estadisticas=Estadísticas@l:t:PJ,G,E,P,GF,GC

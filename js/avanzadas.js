@@ -183,6 +183,8 @@ function advPairs(){
     if(f.u === 'dens' && !x && !isNaN(densidad())) x = state.tpl === 'a:ciudad' ? 'auto' : String(+densidad().toFixed(1));
     if(x || state.style.wikiEmpty) out.push([f.k,x]);
   }
+  // rótulos que la plantilla pide junto a un dato
+  for(const [k,[dato,x]] of Object.entries(adv().fijo || {})){ const i = out.findIndex(([q,y]) => q === dato && y); if(i >= 0) out.splice(i,0,[k,x]); }
   return out.filter(([,x]) => x || state.style.wikiEmpty);
 }
 const NO_WIKI = 'Esta plantilla no existe en Wikipedia. Usa «Guardar imagen» o «Copiar HTML».';
@@ -190,14 +192,18 @@ function advWiki(){
   const a = adv(), p = advPairs(), lines = l => l.map(([k,x]) => `| ${k} = ${x}`);
   if(!a.name) return NO_WIKI;
   if(!a.ship) return ['{{'+(a.full || 'Infobox '+a.name), ...lines(p), '}}'].join('\n');
-  // los buques usan una tabla con varias plantillas
-  const img = p.filter(([k]) => /image|caption/.test(k)), car = 'name|country|operator|builder|laid down|launched|in service|out of service|identification|status'.split('|').map(k => 'Ship '+k);
-  const part = (n,l) => ['{{Infobox ship '+n, ...lines(l), '}}'];
-  return ['{|{{Infobox ship begin}}', ...(img.length ? part('image',img) : []), ...part('career',p.filter(([k]) => car.includes(k))), ...part('characteristics',p.filter(x => !img.includes(x) && !car.includes(x[0]))), '|}'].join('\n');
+  // los buques llevan tres plantillas dentro de una
+  const img = ['image','image_caption'], car = ['name','country','operator','builder','laid_down','launched','in_service','out_of_service','identification','status'];
+  const part = (n,l) => l.length ? [[n, l]] : [];
+  const secs = [...part('image',p.filter(([k]) => img.includes(k))), ...part('career',p.filter(([k]) => car.includes(k))), ...part('characteristics',p.filter(([k]) => !img.includes(k) && !car.includes(k)))];
+  return ['{{Infobox ship', ...secs.flatMap(([n,l],i) => [`| section${i+1} = {{Infobox ship/${n}`, ...lines(l), '}}']), '}}'].join('\n');
 }
 function advParse(text){
-  const src = {}, v = {}, u = {};
+  let src = {}; const v = {}, u = {};
   for(const line of String(text).split(/\r?\n/)){ const m = line.match(/^\s*\|\s*(\p{L}[\p{L}\w \-]*?)\s*=(.*)$/u); if(m && m[2].trim()) src[m[1]] = m[2].trim(); }
+  if(adv().ship) for(const k of Object.keys(src)) if(/^section\d+$/.test(k)) delete src[k];
+  src = nombresDeHoy(state.tpl, src, true);
+  for(const k of Object.keys(adv().fijo || {})) delete src[k];
   const n = Object.keys(src).length, used = new Set();
   const split = x => { const m = x.match(/^\{\{\s*(?:ubl|unbulleted list|plainlist|hlist)\s*\|([\s\S]*)\}\}$/i); return (m ? m[1].split(/\|(?![^\[{]*(?:\]\]|\}\}))/) : x.split(/<br\s*\/?>/i)).map(t => t.replace(/\{\{!\}\}/g,'|').trim()).filter(Boolean); };
   for(const f of flist()){

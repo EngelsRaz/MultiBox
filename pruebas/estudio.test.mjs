@@ -42,6 +42,48 @@ test('cada plantilla avanzada: ejemplos sin huecos y wikitexto de ida y vuelta',
   assert.deepEqual(malos, []);
 });
 
+test('los parámetros del wikitexto existen en las plantillas de Wikipedia', async () => {
+  const {plantillas} = JSON.parse(await readFile(new URL('./parametros.json', import.meta.url), 'utf8'));
+  const p = await abrir();
+  const escritos = await p.evaluate(() => {
+    const r = {};
+    for(const [id,a] of Object.entries(ADV)){
+      if(!a.name || a.full) continue;
+      choose('a:'+id); const v = {};
+      for(const f of flist()) if(!f.sec && !f.of) v[f.k] = f.t === 'l' ? [0,1].map(i => f.c.map((c,j) => 'V'+i+j)) : f.t === 'n' || f.t === 'u' ? '12' : 'V';
+      state.values[state.tpl] = v;
+      r[id] = [a.name, [...wikitext().matchAll(/^\|\s*([^=|{}]+?)\s*=/gm)].map(m => m[1])];
+    }
+    return r;
+  });
+  const malos = Object.entries(escritos).flatMap(([id,[n,l]]) => plantillas[n] ? l.filter(k => !plantillas[n].parametros.includes(k)).map(k => id+': '+k) : [id+': sin lista']);
+  assert.deepEqual(malos, []);
+});
+
+test('los ejemplos solo usan campos que existen', async () => {
+  const p = await abrir();
+  assert.deepEqual(await p.evaluate(() => Object.keys(ADV).flatMap(id => Array.from({length:12}, () => Object.keys(ASAMPLE[id]())).flat().filter(k => !k.startsWith('_') && !TEMPLATES['a:'+id].fields.some(f => f.k === k || f.of?.includes(k))).map(k => id+': '+k))), []);
+});
+
+test('nombres viejos: se conservan en lo guardado y al importar', async () => {
+  let p = await abrir();
+  await elegir(p, 'ciudad'); await p.click('#sample'); await guardado(p);
+  await p.evaluate(async () => {
+    const g = await leer('actual');
+    g.estado.values['a:ciudad'] = {name:'Prueba', settlement_type:'Puerto antiguo', timezone1:'UTC-6', image_skyline:'Vista.jpg', _i:{image_skyline:'data:image/png;base64,iVBORw0KGgo='}};
+    g.estado.values['a:ataque'] = {title:'T', fatalities:'7'}; g.estado.huellas['a:ciudad'] = 1;
+    await escribir('actual', g);
+  });
+  await p.close(); p = await abrir();
+  assert.match(await caja(p), /Puerto antiguo/);
+  assert.deepEqual(await p.evaluate(() => [vals().type, vals().time_zone, vals().image, Object.keys(vals()._i), state.values['a:ataque'], flist().length === TEMPLATES[state.tpl].fields.length]),
+    ['Puerto antiguo','UTC-6','Vista.jpg',['image'],{name:'T', deaths:'7'},true]);
+  const importar = async (id, t) => { await p.evaluate(id => { choose(id); state.tab = 'import'; editor(); }, id); await p.fill('#impText', t); await p.click('[data-act=import]'); return p.evaluate(() => wikitext()); };
+  assert.match(await importar('a:buque', '{{Infobox ship career\n| Ship name = Aurora\n| Ship laid down = 1990\n}}'), /name = Aurora[\s\S]*laid_down = 1990/);
+  assert.match(await importar('a:aeropuerto', '{{Infobox airport\n| name = A\n| r1-number = 09/27\n| r1-length-m = 3000\n}}'), /r1_number = 09\/27\n\| r1_length_m = 3000/);
+  assert.match(await importar('a:torneo', '{{Infobox international football competition\n| champion = España\n| runner_up = Italia\n}}'), /champions_other = España\n\| runner_up_other = Italia/);
+});
+
 test('selector: todas las plantillas avanzadas están en un tema y la búsqueda acierta', async () => {
   const p = await abrir();
   assert.deepEqual(await p.evaluate(() => Object.keys(ADV).filter(k => !TEMAS.some(t => t[1].split(',').includes('a:'+k)))), []);

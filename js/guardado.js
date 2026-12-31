@@ -69,7 +69,7 @@ function aplicar(d){
   const obj = x => x && typeof x === 'object' && !Array.isArray(x);
   if(!obj(d) || !obj(d.values)) throw new Error('estado no válido');
   const st = obj(d.style) ? d.style : {}, color = x => /^#[0-9a-f]{6}$/i.test(x);
-  state.values = Object.fromEntries(Object.entries(d.values).filter(([id,v]) => obj(v) && register(id)));
+  state.values = Object.fromEntries(Object.entries(d.values).filter(([id,v]) => obj(v) && register(id)).map(([id,v]) => [id, nombresDeHoy(id,v)]));
   state.fields = {}; state.labels = obj(d.labels) ? d.labels : {}; state.icons = obj(d.icons) ? d.icons : {}; state.detailed = obj(d.detailed) ? d.detailed : {};
   const nuevas = [];
   for(const [id,l] of Object.entries(obj(d.fields) ? d.fields : {})){
