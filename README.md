@@ -4,7 +4,7 @@
 
 # MultiBox
 
-**Finally you can easily create templates for Wikipedia!**
+**¡Por fin puedes crear fácilmente plantillas para Wikipedia!**
 
 Un editor visual para crear infoboxes con el aspecto de Wikipedia. Gratis y sin cuenta.
 
